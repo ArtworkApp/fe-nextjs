@@ -18,8 +18,15 @@ beforeEach(() => {
 it('shows a greeting and sign-out control after authentication', () => {
   render(<AccountLinks currentPath="/" />);
   expect(screen.getByText('Hello, Alex')).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'My profile' })).toHaveAttribute('href', '/profile');
   expect(screen.getByRole('button', { name: 'Sign out' })).toBeInTheDocument();
   expect(screen.queryByRole('link', { name: 'Sign in' })).not.toBeInTheDocument();
+});
+
+it('leaves the profile page after sign-out', async () => {
+  render(<AccountLinks currentPath="/profile" />);
+  fireEvent.click(screen.getByRole('button', { name: 'Sign out' }));
+  await waitFor(() => expect(replace).toHaveBeenCalledWith('/'));
 });
 
 it('signs out and stays on a public page', async () => {

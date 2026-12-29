@@ -17,7 +17,7 @@ beforeEach(() => {
 });
 
 it('matches private paths only and accepts a verified access cookie', async () => {
-  expect(config.matcher).toEqual(['/dashboard/:path*']);
+  expect(config.matcher).toEqual(['/dashboard/:path*', '/profile/:path*']);
   vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify({ user: profile }), { status: 200 }));
   const result = await proxy(request('/dashboard/gallery?sort=new', 'artwork_access=valid'));
   expect(result.status).toBe(200);
@@ -25,6 +25,11 @@ it('matches private paths only and accepts a verified access cookie', async () =
   expect(fetch).toHaveBeenCalledWith(`${api}/me`, expect.objectContaining({
     headers: expect.objectContaining({ Cookie: 'artwork_access=valid' }), cache: 'no-store',
   }));
+});
+
+it('redirects an anonymous profile request back to the profile after sign-in', async () => {
+  const result = await proxy(request('/profile'));
+  expect(result.headers.get('location')).toBe(`${web}/login?next=%2Fprofile`);
 });
 
 it('refreshes once, forwards both rotated cookies to the browser and page, and verifies again', async () => {
