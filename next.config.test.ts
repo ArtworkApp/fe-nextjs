@@ -1,7 +1,7 @@
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import nextConfig from './next.config.mjs';
+import nextConfig from './next.config';
 
 const expectedRoot = dirname(fileURLToPath(import.meta.url));
 
