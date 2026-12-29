@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { authCookies, authEndpoint, cookieHeader, hasMalformedAuthCookie, rotatedAuthCookies, verifyAccess } from './lib/auth/serverSession';
 
-export const config = { matcher: ['/dashboard/:path*'] };
+export const config = { matcher: ['/dashboard/:path*', '/profile/:path*'] };
 
 function clearAuthCookies(response: NextResponse): void {
   for (const name of ['artwork_access', 'artwork_refresh']) {
