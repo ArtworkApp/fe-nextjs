@@ -11,5 +11,6 @@ export const artworkDetailSchema = z.object({
 });
 export type ArtworkDetailData = z.infer<typeof artworkDetailSchema>;
 export function imageUrl(path: string): string | null {
+  if (!path.trim()) return null;
   try { return new URL(path, new URL(apiBaseUrl() ?? window.location.origin).origin).toString(); } catch { return null; }
 }
