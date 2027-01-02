@@ -5,6 +5,7 @@ import { ArtworkFilters } from "./ArtworkFilters";
 import { ArtworkCard, type ArtworkCardData } from "./ArtworkCard";
 import { apiBaseUrl } from "../../lib/apiBaseUrl";
 import { SiteHeader } from "../SiteHeader";
+import Link from 'next/link';
 import { DEFAULT_SORT, parseArtworkQuery, serializeArtworkQuery, writeArtworkQuery, type ArtworkQuery, type ArtworkFilters as FilterValues } from "../../lib/artworks/query";
 
 type ArtworkResponse = {
@@ -189,7 +190,7 @@ export default function ArtworkListingPage() {
             ) : (
               <>
                 <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
-                  {artworks.map((artwork) => <ArtworkCard key={artwork.id} artwork={artwork} />)}
+                  {artworks.map((artwork) => <Link key={artwork.id} href={`/artworks/${encodeURIComponent(artwork.id)}?from=${encodeURIComponent(serializeArtworkQuery(query).toString())}`}><ArtworkCard artwork={artwork} /></Link>)}
                 </div>
 
                 {loadMoreError && <div role="alert" className="mt-6 text-center text-red-700">
