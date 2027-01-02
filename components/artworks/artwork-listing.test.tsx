@@ -21,8 +21,8 @@ const mockArtworkPayload = {
         sortOrder: 0,
         originalFilename: "mona.jpg",
       },
-      price: 120000,
-      currency: "USD",
+      price: 120000.5,
+      currency: "EUR",
       artist: [{ id: "10", name: "Leonardo da Vinci", country: "Italy" }],
       artworkType: [{ id: "1", name: "Painting" }],
     },
@@ -90,9 +90,9 @@ describe("Artwork listing page", () => {
     );
     expect(screen.getByText("Leonardo da Vinci")).toBeInTheDocument();
     expect(screen.getByText("Vincent van Gogh, Paul Gauguin")).toBeInTheDocument();
-    expect(screen.getByText("$120,000")).toBeInTheDocument();
+    expect(screen.getByText("$120,000.50")).toBeInTheDocument();
     expect(screen.getByText("Price on Request")).toBeInTheDocument();
-    expect(screen.getByText("5,000")).toBeInTheDocument();
+    expect(screen.getByText("$5,000.00")).toBeInTheDocument();
     expect(screen.getByText("Unknown artist")).toBeInTheDocument();
     expect(screen.getAllByText("Artwork").length).toBeGreaterThan(0);
     expect(

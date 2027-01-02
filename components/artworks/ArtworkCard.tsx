@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import { apiBaseUrl } from '../../lib/apiBaseUrl';
+import { formatArtworkPrice } from '../../lib/artworks/price';
 
 export interface ArtworkCardData {
   id: string;
@@ -33,18 +34,6 @@ function resolveImageUrl(path: string | null | undefined): string | null {
   }
 }
 
-function formatPrice(price: number | null | undefined, currency?: string | null): string {
-  if (price == null) return 'Price on Request';
-  if (currency) {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency,
-      maximumFractionDigits: 0,
-    }).format(price);
-  }
-  return new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(price);
-}
-
 export function ArtworkCard({ artwork }: Props) {
   const [imageFailed, setImageFailed] = useState(false);
   const artistNames = artwork.artist.map((artist) => artist.name);
@@ -65,7 +54,7 @@ export function ArtworkCard({ artwork }: Props) {
     <div className="space-y-3 p-4">
       <h3 className="line-clamp-2 text-lg font-semibold text-stone-900">{artwork.title}</h3>
       <p className="line-clamp-2 text-sm text-stone-600">{artistLabel}</p>
-      <p className="text-lg font-semibold text-stone-900">{formatPrice(artwork.price, artwork.currency)}</p>
+      <p className="text-lg font-semibold text-stone-900">{formatArtworkPrice(artwork.price)}</p>
     </div>
   </article>;
 }

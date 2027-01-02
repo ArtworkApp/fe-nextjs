@@ -13,11 +13,3 @@ export type ArtworkDetailData = z.infer<typeof artworkDetailSchema>;
 export function imageUrl(path: string): string | null {
   try { return new URL(path, new URL(apiBaseUrl() ?? window.location.origin).origin).toString(); } catch { return null; }
 }
-export function priceLabel(price: number | null, currency: string | null): string {
-  if (price === null) return 'Price on Request';
-  try {
-    return new Intl.NumberFormat('en-US', currency
-      ? { style: 'currency', currency, maximumFractionDigits: 0 }
-      : { maximumFractionDigits: 0 }).format(price);
-  } catch { return `${price} ${currency ?? ''}`.trim(); }
-}
