@@ -5,7 +5,15 @@ import { useEffect, useState } from 'react';
 import { apiBaseUrl } from '../../lib/apiBaseUrl';
 import { artworkDetailSchema, imageUrl, type ArtworkDetailData } from '../../lib/artworks/detail';
 import { formatArtworkPrice } from '../../lib/artworks/price';
+import { parseArtworkQuery, serializeArtworkQuery } from '../../lib/artworks/query';
 import { SiteHeader } from '../SiteHeader';
+
+function catalogHref(from: string | null): string {
+  if (!from) return '/artworks';
+  const parsed = parseArtworkQuery(new URLSearchParams(from));
+  const query = serializeArtworkQuery(parsed).toString();
+  return query ? `/artworks?${query}` : '/artworks';
+}
 
 export function ArtworkDetail({ id }: { id: string }) {
   const [data, setData] = useState<ArtworkDetailData | null>(null);
@@ -13,6 +21,9 @@ export function ArtworkDetail({ id }: { id: string }) {
   const [retry, setRetry] = useState(0);
   const [selected, setSelected] = useState('');
   const [failed, setFailed] = useState(false);
+  const backHref = catalogHref(typeof window === 'undefined'
+    ? null
+    : new URLSearchParams(window.location.search).get('from'));
   useEffect(() => {
     const controller = new AbortController();
     // Clear the previous artwork as soon as the requested ID changes.
@@ -34,7 +45,7 @@ export function ArtworkDetail({ id }: { id: string }) {
   const names = data?.artist.map(item => item.name).join(', ') || 'Unknown artist';
   return <main className="min-h-screen bg-stone-50 px-6 py-10 text-stone-900"><div className="mx-auto max-w-5xl">
     <SiteHeader currentPath={`/artworks/${id}`} />
-    <div className="mt-10"><Link href="/artworks" onClick={event => { const query = new URLSearchParams(window.location.search).get('from'); if (query !== null) { event.preventDefault(); window.location.assign(`/artworks?${new URLSearchParams(query).toString()}`); } }} className="underline">Back to artworks</Link></div>
+    <div className="mt-10"><Link href={backHref} className="underline">Back to artworks</Link></div>
     {state === 'loading' && <p role="status" className="mt-8">Loading artwork…</p>}
     {state === 'missing' && <p className="mt-8">Artwork unavailable.</p>}
     {state === 'error' && <div className="mt-8" role="alert">Unable to load artwork. <button className="underline" onClick={() => setRetry(value => value + 1)}>Retry</button></div>}

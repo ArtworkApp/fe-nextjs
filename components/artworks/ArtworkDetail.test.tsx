@@ -21,3 +21,12 @@ it('distinguishes not found from errors and retries', async () => {
   fireEvent.click(await screen.findByRole('button', { name: 'Retry' }));
   await waitFor(() => expect(screen.getByText('Artwork unavailable.')).toBeInTheDocument());
 });
+
+it('preserves validated catalog query in back link href', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify(artwork), { status: 200 })));
+  window.history.replaceState({}, '', '/artworks/9?from=artistId%3D2%26sort%3Dprice_asc%26materialIds%3Dabc%2C5');
+  render(<ArtworkDetail id="9" />);
+  expect(await screen.findByRole('heading', { name: 'Work' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Back to artworks' }))
+    .toHaveAttribute('href', '/artworks?artistId=2&materialIds=5&sort=price_asc');
+});
